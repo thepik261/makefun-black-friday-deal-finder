@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deal Beacon — Black Friday 2026: 26 hand-verified deals, each checked 27 Nov 2026 with a plain verdict on whether it is really a bargain.">
+  <title>Deal Beacon — Black Friday 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="beacon-mark" aria-hidden="true">&#9679;</p>
+      <h1>Deal Beacon</h1>
+      <p class="tagline">Black Friday 2026 &mdash; real deals, verified, with an honest verdict on each one.</p>
+      <p class="stats" id="stats" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Search and filter deals">
+      <label class="search-field">
+        <span class="visually-hidden">Search deals</span>
+        <input type="search" id="search" placeholder="Search a product or store&hellip;" autocomplete="off">
+      </label>
+
+      <div class="category-pills" id="category-pills" role="group" aria-label="Filter by category"></div>
+
+      <div class="select-row">
+        <label>
+          Store
+          <select id="store-filter">
+            <option value="">All stores</option>
+          </select>
+        </label>
+
+        <label>
+          Minimum discount
+          <select id="discount-filter">
+            <option value="0">Any discount</option>
+            <option value="20">20% off or more</option>
+            <option value="30">30% off or more</option>
+            <option value="40">40% off or more</option>
+            <option value="50">50% off or more</option>
+          </select>
+        </label>
+
+        <label>
+          Sort by
+          <select id="sort-filter">
+            <option value="discount-desc">Best discount first</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="savings-desc">Biggest saving first</option>
+            <option value="newest">Newest low first</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <p class="results-count" id="results-count" aria-live="polite"></p>
+
+    <section class="deal-grid" id="deal-grid" aria-label="Deals"></section>
+
+    <p class="empty-state" id="empty-state" hidden>
+      No deals match those filters. Try clearing the search or lowering the minimum discount.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <h2>How we checked</h2>
+      <p id="methodology"></p>
+      <p>Prices may change after the check time, and stock can run out fast on Black Friday. Links go directly to the stores listed.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
