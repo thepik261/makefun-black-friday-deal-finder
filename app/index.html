@@ -1,80 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Deal Beacon — Black Friday 2026: 26 hand-verified deals, each checked 27 Nov 2026 with a plain verdict on whether it is really a bargain.">
-  <title>Deal Beacon — Black Friday 2026</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — 43 Real Black Friday Deals, Verified Today</title>
+<meta name="description" content="DealBeacon lists 43 real Black Friday 2026 deals, each price checked on 28 Nov 2026 at its store, with a verdict on whether it is really a deal and cross-store price comparisons.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <p class="beacon-mark" aria-hidden="true">&#9679;</p>
-      <h1>Deal Beacon</h1>
-      <p class="tagline">Black Friday 2026 &mdash; real deals, verified, with an honest verdict on each one.</p>
-      <p class="stats" id="stats" aria-live="polite"></p>
-    </div>
-  </header>
+<header class="masthead">
+  <div class="wrap">
+    <p class="brand">◆ DealBeacon</p>
+    <h1>Real Black Friday deals, checked today.</h1>
+    <p class="lede">43 deals at Amazon, Best Buy and Dyson. Every price was read on 28 Nov 2026 at the named store or in a deals source that names the store and the price — no invented listings, no stale sales. Each deal carries a verdict: a new all-time low, a strong price, or a modest cut.</p>
+    <p id="stats" class="stats"></p>
+  </div>
+</header>
 
-  <main class="wrap">
-    <section class="controls" aria-label="Search and filter deals">
-      <label class="search-field">
-        <span class="visually-hidden">Search deals</span>
-        <input type="search" id="search" placeholder="Search a product or store&hellip;" autocomplete="off">
-      </label>
+<main class="wrap">
+  <section id="detail" class="detail" hidden></section>
 
-      <div class="category-pills" id="category-pills" role="group" aria-label="Filter by category"></div>
+  <section class="controls" aria-label="Search and filter deals">
+    <input id="search" type="search" placeholder="Search deals — try “macbook”, “sony”, “vacuum”…" aria-label="Search deals">
+    <label>Category
+      <select id="category" aria-label="Filter by category"></select>
+    </label>
+    <label>Store
+      <select id="store" aria-label="Filter by store"></select>
+    </label>
+    <label>At least
+      <select id="discount" aria-label="Minimum discount">
+        <option value="0">any discount</option>
+        <option value="20">20% off</option>
+        <option value="30">30% off</option>
+        <option value="40">40% off</option>
+        <option value="50">50% off</option>
+      </select>
+    </label>
+    <label>Verdict
+      <select id="verdict" aria-label="Filter by verdict">
+        <option value="All">any verdict</option>
+        <option value="new-low">New low</option>
+        <option value="strong">Strong price</option>
+        <option value="modest">Modest cut</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sort" aria-label="Sort deals">
+        <option value="discount">Biggest discount %</option>
+        <option value="saving">Biggest saving $</option>
+        <option value="verdict">Best verdict first</option>
+        <option value="price-asc">Lowest price</option>
+        <option value="price-desc">Highest price</option>
+      </select>
+    </label>
+  </section>
 
-      <div class="select-row">
-        <label>
-          Store
-          <select id="store-filter">
-            <option value="">All stores</option>
-          </select>
-        </label>
+  <p id="count" class="count" aria-live="polite"></p>
+  <section id="grid" class="grid" aria-label="Deals"></section>
 
-        <label>
-          Minimum discount
-          <select id="discount-filter">
-            <option value="0">Any discount</option>
-            <option value="20">20% off or more</option>
-            <option value="30">30% off or more</option>
-            <option value="40">40% off or more</option>
-            <option value="50">50% off or more</option>
-          </select>
-        </label>
+  <section class="showdown-section">
+    <h2>Same product, several stores — who is cheapest?</h2>
+    <p>Four products we found at more than one store, compared side by side on 28 Nov 2026.</p>
+    <div id="showdowns" class="showdowns"></div>
+  </section>
 
-        <label>
-          Sort by
-          <select id="sort-filter">
-            <option value="discount-desc">Best discount first</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-            <option value="savings-desc">Biggest saving first</option>
-            <option value="newest">Newest low first</option>
-          </select>
-        </label>
-      </div>
-    </section>
+  <section class="how">
+    <h2>How these deals were checked</h2>
+    <p id="checked-note"></p>
+    <ul>
+      <li><strong>Amazon deals</strong> — prices read in 9to5Toys’ Black Friday live list, MacRumors’ Apple deals tracker and PC Guide’s live deals page on 28 Nov 2026, each naming the store, the product and the price. Each card links to the exact product page on amazon.com.</li>
+      <li><strong>Best Buy deals</strong> — prices read on Best Buy’s own product pages and confirmed by Digital Trends and CNN Underscored on 28 Nov 2026. Each card links to the exact Best Buy product page.</li>
+      <li><strong>Dyson</strong> — the Airwrap price was read on dyson.com’s own product page on 28 Nov 2026.</li>
+      <li><strong>Verdicts</strong> — NEW LOW means a source called it an all-time low; STRONG PRICE means at least 20% off with the price confirmed by a named source; MODEST CUT means under 20% off, so check whether you need it now.</li>
+      <li><strong>Discounts</strong> are computed from the two prices on each card, so the maths always adds up. Prices change fast on Black Friday — confirm the price in your cart before you pay.</li>
+    </ul>
+  </section>
+</main>
 
-    <p class="results-count" id="results-count" aria-live="polite"></p>
+<footer class="wrap">
+  <p>DealBeacon — an original deal finder built for the make.fun Black Friday bounty. Not affiliated with Amazon, Best Buy, Dyson, Target or Sony. Store names and product names belong to their owners.</p>
+</footer>
 
-    <section class="deal-grid" id="deal-grid" aria-label="Deals"></section>
-
-    <p class="empty-state" id="empty-state" hidden>
-      No deals match those filters. Try clearing the search or lowering the minimum discount.
-    </p>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <h2>How we checked</h2>
-      <p id="methodology"></p>
-      <p>Prices may change after the check time, and stock can run out fast on Black Friday. Links go directly to the stores listed.</p>
-    </div>
-  </footer>
-
-  <script type="module" src="app.js"></script>
+<script type="module" src="main.js"></script>
 </body>
 </html>
